@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App / JSONPlaceholder</title>
+    <!-- подключаем Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- подключаем иконки Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .completed-task { text-decoration: line-through; opacity: 0.6; }
+        .filter-btn.active { background-color: #3b82f6; color: white; }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+    <!-- карточка приложения -->
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-2xl p-6">
+        <!-- заголовок -->
+        <h1 class="text-2xl font-bold text-gray-800 mb-4">📋 Мои задачи</h1>
+        
+        <!-- форма добавления задачи -->
+        <form id="task-form" class="flex items-center gap-2 mb-6">
+            <!-- поле ввода текста -->
+            <input type="text" id="task-input" placeholder="Купить продукты..." class="flex-1 border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <!-- выбор приоритета -->
+            <select id="priority-select" class="border rounded-lg px-4 py-2 bg-white">
+                <option value="low">Низкий</option>
+                <option value="medium" selected>Средний</option>
+                <option value="high">Высокий</option>
+            </select>
+            <!-- кнопка добавления -->
+            <button type="submit" class="bg-blue-500 text-white px-5 py-2 rounded-lg hover:bg-blue-600 transition">
+                <i class="fas fa-plus"></i>
+            </button>
+        </form>
+
+        <!-- фильтры задач -->
+        <div id="filter-container" class="flex gap-2 mb-4">
+            <button data-filter="all" class="filter-btn active px-4 py-1 rounded-full border">Все</button>
+            <button data-filter="active" class="filter-btn px-4 py-1 rounded-full border">Активные</button>
+            <button data-filter="completed" class="filter-btn px-4 py-1 rounded-full border">Выполненные</button>
+        </div>
+
+        <!-- список задач -->
+        <ul id="task-list" class="space-y-2 mb-6"></ul>
+
+        <!-- нижняя панель -->
+        <div class="flex justify-between items-center text-sm text-gray-600">
+            <!-- статистика -->
+            <span id="task-stats">0 / 0 выполнено</span>
+            <div class="space-x-2">
+                <!-- кнопка загрузки с сервера -->
+                <button id="fetch-todos-btn" class="bg-gray-200 px-4 py-2 rounded-lg hover:bg-gray-300 transition">
+                    <i class="fas fa-download"></i> Загрузить с сервера
+                </button>
+                <!-- кнопка очистки выполненных -->
+                <button id="clear-completed-btn" class="bg-gray-200 px-4 py-2 rounded-lg hover:bg-gray-300 transition">
+                    <i class="fas fa-trash-alt"></i> Очистить выполненные
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- подключаем main.js -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
